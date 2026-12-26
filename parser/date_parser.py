@@ -1,3 +1,10 @@
+"""日期规范化与报名时间识别工具。
+
+网页中的日期写法比较杂，这里先做统一预处理，再分别处理：
+1. 单个日期：统一转成 YYYY-MM-DD；
+2. 日期区间：识别“3月1日至3月20日”这类起止时间，短日期缺年份时按上下文补年份；
+3. 报名窗口：只在“报名/截止/提交”等关键词所在句子附近找日期，减少把比赛时间误当成报名时间。
+"""
 from __future__ import annotations
 
 import re
@@ -43,6 +50,8 @@ def _to_ascii_digits(text: str) -> str:
 
 
 def _prepare_text(text) -> str:
+    # 部分网站会把“2026 年 12 月”拆成带空格的“202 6 年 1 2 月”，先合并数字间的空格。
+    # URL 里的日期（如 /2026-03-21/xxx.shtml）不是公告时间，先替换成等长空格，避免打乱位置。
     value = _to_ascii_digits(str(text))
     value = _URL_RE.sub(lambda match: " " * len(match.group(0)), value)
     return _DIGIT_GAP_RE.sub("", value)
@@ -123,6 +132,8 @@ def _find_date_tokens(text: str, default_year: int | None = None) -> list[DateTo
         if any(not (match.end() <= left or match.start() >= right) for left, right in occupied):
             continue
         if match.group("month2") is not None:
+            # “3.16”“4/30”这类短日期容易和“3.5%”“雅思>=7.5”混淆，
+            # 百分数、比例和“倍”前面的数字不当作日期。
             prev_char = text[match.start() - 1] if match.start() > 0 else ""
             next_char = text[match.end()] if match.end() < len(text) else ""
             if (prev_char and prev_char in "=><≥≤≈约~") or (next_char and next_char in "%％‰倍"):
@@ -164,6 +175,8 @@ def parse_date_range(
     candidates: list[tuple[DateToken, DateToken]] = []
     for first, second in zip(tokens, tokens[1:]):
         gap = normalized[first.end:second.start]
+        # 只有中间隔着“至/到/—/-/~/截止”等连接词时才组合成起止区间，
+        # 否则两个日期可能属于不同事件（比如报名截止和比赛时间）。
         if len(gap) <= 30 and _RANGE_CONNECTOR_RE.search(gap):
             candidates.append((first, second))
     if candidates:
@@ -182,6 +195,8 @@ def _window_from_chunk(chunk: str, default_year: int | None) -> tuple[str | None
     tokens = _find_date_tokens(normalized, default_year=default_year)
     if not tokens:
         return None, None
+    # 文本里只有一个日期时，根据前后词判断它是开始还是截止：
+    # “截止/即日起/……前”按截止处理，“……开始”按开始处理，其余默认按截止处理。
     if _DEADLINE_WORD_RE.search(normalized):
         return None, tokens[0].value
     if "即日起" in normalized:
@@ -204,6 +219,8 @@ def _sentence_chunk(text: str, start: int, limit: int = 160) -> str:
 
 
 def _extract_deadline_phrase(normalized: str, default_year: int | None) -> str | None:
+    # 处理“请于 2026年9月17日 前提交”“并于 10月7日 之前完成报名”这类
+    # 关键词和日期顺序颠倒的截止表达：日期后面有“前/之前”，前面有“须于/请于/并于”等。
     for token in _find_date_tokens(normalized, default_year=default_year):
         tail = normalized[token.end:token.end + 12]
         head = normalized[max(0, token.start - 14):token.start]
@@ -219,6 +236,7 @@ def extract_registration_window(text: str | None, default_year: int | None = Non
         return {"start": None, "end": None}
     normalized = _prepare_text(text)
     for match in _REGISTRATION_KEYWORD_RE.finditer(normalized):
+        # 只看关键词所在的句子（最多 160 字），避免把后面比赛安排里的日期误当成报名时间。
         chunk = _sentence_chunk(normalized, match.start())
         start, end = _window_from_chunk(chunk, default_year)
         if end is not None or start is not None:

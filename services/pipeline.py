@@ -136,6 +136,7 @@ def ingest_item(
     normalized_url = normalize_url(raw_item.get("url"))
     if not normalized_url:
         return "invalid"
+    # 先按 URL 哈希去重，再做竞赛目录匹配：同一个链接即使标题改过，也只需要保存一次。
     digest = raw_item.get("url_hash") or url_hash(normalized_url)
     if db.find_announcement_by_hash(digest):
         return "duplicate_url"
@@ -237,6 +238,8 @@ def run_crawl(
             "errors": 0,
         }
         crawl_time = now_text()
+        # 按发布日期升序处理，同一竞赛有多条公告时较新的公告会覆盖较旧的赛程
+        # （例如同一赛事不同赛道的通知，按最新通知保留截止时间）。
         ordered_items = sorted(
             result.items,
             key=lambda item: item.get("publish_date") or "9999-12-31",

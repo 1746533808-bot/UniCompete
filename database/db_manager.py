@@ -10,6 +10,12 @@ from parser.html_parser import is_duplicate_title, title_similarity
 
 
 class DatabaseManager:
+    """SQLite 数据访问层。
+
+    每次操作通过上下文管理器创建连接，开启外键约束并在结束后自动提交/回滚与关闭，
+    避免在 Streamlit 多次刷新时复用同一个连接引发线程问题。
+    """
+
     def __init__(self, db_path: str | Path | None = None):
         self.db_path = Path(db_path) if db_path else settings.DB_PATH
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
@@ -36,6 +42,8 @@ class DatabaseManager:
 
     @staticmethod
     def _migrate(connection) -> None:
+        # 兼容旧版本数据库：CREATE TABLE IF NOT EXISTS 不会给已有表加新列，
+        # 这里检查并补充后续版本新增的字段，直接运行新代码也不会报错。
         columns = {
             row["name"] for row in connection.execute("PRAGMA table_info(schedules)").fetchall()
         }
@@ -387,6 +395,7 @@ class DatabaseManager:
     ) -> dict | None:
         if not (title or "").strip():
             return None
+        # 先取出同一竞赛的已有标题，再用 is_duplicate_title 判断重复（含版本词规则）。
         candidates = self.list_announcement_titles(competition_id=competition_id, include_demo=include_demo)
         best: dict | None = None
         best_score = -1.0
@@ -488,6 +497,8 @@ class DatabaseManager:
     ) -> None:
         now = now_text()
         with self._session() as connection:
+            # 赛程优先级：当年官方采集/真实导入 > 往年参考 > 测试数据。
+            # 往年参考不能覆盖官方赛程；一旦导入了当年官方赛程，会替换掉旧的往年参考。
             existing = connection.execute(
                 "SELECT is_demo, is_previous_year FROM schedules WHERE competition_id = ?",
                 (int(competition_id),),

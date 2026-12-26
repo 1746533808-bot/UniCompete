@@ -1,3 +1,10 @@
+"""竞赛权威性依据展示与综合评分。
+
+权威性部分不直接给赛事贴“官方等级”，而是按四项指标展示公开证据：
+赛事目录收录、主办单位身份、官方信息完整程度、历史举办记录。
+页面上的“权威度”分数是项目自设计的综合参考分，由北邮级别、官网、主办单位、
+公开核验依据数量、已采集公告数量与官方赛程依据构成，不代表官方认定。
+"""
 from __future__ import annotations
 
 from typing import Mapping
@@ -69,6 +76,16 @@ _LEVEL_BASE = {"S": 89.0, "A+": 84.0, "A": 79.0, "B+": 74.0, "B": 69.0}
 
 
 def composite_authority_score(competition: Mapping, verified_count: int = 0) -> float:
+    """计算 0~100 的权威度综合参考分，计算结果在页面中标明为“综合评估”。
+
+    计分依据：
+    - 北邮竞赛级别基础分：S 89、A+ 84、A 79、B+ 74、B 69，其他 44；
+    - 已登记官方网站 +5、已登记主办单位 +3；
+    - 每项已核验的公开依据 +5（最多 +10）；
+    - 已采集到的相关公告每条 +2（最多 +8）；
+    - 有官方赛程依据（详情页提取）+3。
+    这些加分项都来自系统中可追溯的公开数据，最后限制在 100 分以内。
+    """
     score = _LEVEL_BASE.get(competition.get("bupt_level"), 44.0)
     if competition.get("official_url"):
         score += 5.0
@@ -89,6 +106,7 @@ def authority_score(records: list[Mapping]) -> float | None:
 
 
 def evaluate_authority(records: list[Mapping]) -> dict:
+    """汇总四项核验指标的状态、证据和覆盖率，供权威性分析页面展示。"""
     by_indicator: dict[str, Mapping] = {}
     for record in records or []:
         indicator = record.get("indicator")

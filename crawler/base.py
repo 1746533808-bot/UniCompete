@@ -46,6 +46,8 @@ def _now_text() -> str:
 
 
 def resolve_system_proxies() -> dict[str, str]:
+    # Windows 注册表有时会把本机 HTTP 代理写成 https://127.0.0.1:端口，
+    # requests 会把它当成 TLS 代理从而握手失败；只对本地地址把 scheme 修正为 http。
     raw = urllib.request.getproxies()
     proxies: dict[str, str] = {}
     for scheme in ("http", "https"):
@@ -59,6 +61,8 @@ def resolve_system_proxies() -> dict[str, str]:
 
 
 class BaseCrawler:
+    """通用爬虫基类：统一处理会话配置、robots.txt、请求间隔、超时重试与访问受限判断。"""
+
     source_type = "generic"
 
     def __init__(
@@ -117,6 +121,8 @@ class BaseCrawler:
             self._sleep(remaining)
 
     def _send(self, url: str):
+        # 只处理“本机代理配置异常”这种情况：代理连不上时清空代理直连重试一次。
+        # 如果直接请求收到 403/429，仍按访问受限处理，不做其他绕过。
         try:
             return self.session.get(url, timeout=self.timeout)
         except requests.exceptions.ProxyError:
@@ -141,6 +147,8 @@ class BaseCrawler:
             parser.disallow_all = True
             return parser
         status = response.status_code
+        # robots.txt 404 说明网站没有限制，可正常访问；
+        # 401/403、5xx 或读取失败时采用保守策略，暂时不采集该来源。
         if status in (401, 403) or status >= 500:
             parser.disallow_all = True
         elif status >= 400:
@@ -177,6 +185,8 @@ class BaseCrawler:
         if not self.can_fetch(url):
             raise RobotsDisallowedError(f"robots.txt 不允许采集：{url}")
         last_error = ""
+        # 只对网络异常、超时和 5xx 做退避重试；403/429 说明对方限制了访问，
+        # 直接抛出 AccessDeniedError 停止该来源，不重试也不绕过。
         for attempt in range(self.max_retries + 1):
             self._wait_between_requests()
             self._last_request_at = time.monotonic()
@@ -222,6 +232,7 @@ class BaseCrawler:
         max_details = int(detail_config.get("max_items", 0) or 0)
         if max_details <= 0:
             return
+        # 详情页只用于补充报名时间和参赛要求；某条详情抓取失败时保留列表页结果继续处理。
         for record in records[:max_details]:
             try:
                 detail_html = self.fetch(record["url"])

@@ -1,3 +1,8 @@
+"""CSV 导入工具。
+
+支持导入赛程、热度指标和权威性核验依据。每一行独立校验，出错的行跳过并在结果中记录行号和原因，
+其余正常行继续导入；往年参考赛程会用 is_previous_year=1 标记，避免覆盖官方采集到的当年数据。
+"""
 from __future__ import annotations
 
 import csv
@@ -144,6 +149,8 @@ def import_schedules_csv(db, source, previous_year: bool = False) -> dict:
         if created:
             summary["created_competitions"] += 1
         if previous_year:
+            # 往年参考数据统一带上“往年参考”标记，并保存在 is_previous_year=1 的记录里；
+            # 数据库层保证它不会覆盖已经采集到的当年官方赛程。
             if source_note and not source_note.startswith("往年参考"):
                 source_note = "往年参考：" + source_note
             elif not source_note:

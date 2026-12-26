@@ -7,6 +7,7 @@ from parser.html_parser import clean_text, extract_requirements
 
 
 def _import_fitz():
+    # PDF 解析是可选的辅助功能，延迟导入 PyMuPDF，未安装时只在使用该功能时提示。
     try:
         import fitz
     except ImportError as exc:

@@ -1,3 +1,9 @@
+"""网页清洗、列表/详情解析以及去重辅助函数。
+
+去重分成两类：
+- URL 去重：先把链接规范化（去掉锚点、utm 参数、末尾斜杠差异），再算 SHA-1 作为唯一标识；
+- 标题去重：标题规范化后计算相似度，并结合“预通知/讲座/培训”等类型词和“更新/补充/第二轮”等版本词判断。
+"""
 from __future__ import annotations
 
 import hashlib
@@ -47,6 +53,8 @@ def extract_text(html_text: str) -> str:
 
 
 def normalize_url(url: str | None, base_url: str | None = None) -> str:
+    # 同一公告可能带 ?utm_source=...、#top、末尾斜杠或大小写不同的域名，
+    # 规范化后再做去重，避免这些细节导致重复入库。
     raw = str(url or "").strip()
     if not raw:
         return ""
@@ -67,10 +75,12 @@ def normalize_url(url: str | None, base_url: str | None = None) -> str:
 
 
 def url_hash(url: str) -> str:
+    # 数据库里 url_hash 列有唯一约束，同一规范化 URL 只保留第一条公告。
     return hashlib.sha1(normalize_url(url).encode("utf-8")).hexdigest()
 
 
 def title_similarity(first: str | None, second: str | None) -> float:
+    # 去掉标点和空格后计算字符序列相似度，返回 0~1 的小数。
     left = normalize_title(first)
     right = normalize_title(second)
     if not left or not right:
@@ -115,6 +125,12 @@ _DISTINCT_MARKERS = (
 
 
 def is_duplicate_title(first: str | None, second: str | None, threshold: float = 0.9) -> bool:
+    """判断两条标题是否重复。
+
+    单纯用相似度会把“通知”和“预通知”、“通知”和“培训通知”误判为重复，
+    因此先比较类型词；如果一个是另一个的子串，只有多出来的是“更新/补充/修订”等
+    版本说明词时才认为是重复公告。
+    """
     left = normalize_title(first)
     right = normalize_title(second)
     if not left or not right:
@@ -179,6 +195,7 @@ def extract_records(
             continue
         date_spec = list_config.get("date")
         date_text = clean_text(_select_value(node, date_spec)) if date_spec else ""
+        # 配置了日期规则的列表页里，没有日期的 li 多为导航或广告项，直接跳过。
         if date_spec and not date_text:
             continue
         if include and not any(word in title for word in include):
@@ -233,6 +250,8 @@ def extract_detail_info(
     soup = BeautifulSoup(html_text or "", "lxml")
     for tag in soup(["script", "style", "noscript"]):
         tag.decompose()
+    # 不同学校/网站的正文容器类名不同，优先用数据源配置的 content_selector，
+    # 找不到再按常见类名尝试，尽量把导航、页脚等内容排除在外。
     selector = detail_config.get("content_selector")
     container = soup.select_one(selector) if selector else None
     if container is None:

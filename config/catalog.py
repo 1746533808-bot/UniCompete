@@ -46,6 +46,12 @@ def match_catalog(
     catalog: list[dict] | None = None,
     hint_id: str | None = None,
 ) -> dict | None:
+    """将公告标题归到竞赛目录。
+
+    优先使用来源配置的 catalog_hint（例如计算机设计大赛官网只发自己的通知）；
+    否则将标题和别名去掉标点后做包含匹配，别名越长越具体，多个命中时取最长的，
+    同时跳过目录条目中的排除词（如“美国”“美赛”不归入全国大学生数学建模竞赛）。
+    """
     entries = catalog if catalog is not None else load_catalog()
     if hint_id:
         for entry in entries:

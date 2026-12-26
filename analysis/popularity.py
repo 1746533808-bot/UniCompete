@@ -1,3 +1,9 @@
+"""竞赛热门度（热度指数）计算。
+
+基础公式：H = 0.35P + 0.25U + 0.20M + 0.20A，各项得分在 0–100 之间。
+如果某项指标缺失或值非法，不把该项当成 0 分，而是只用有效指标并按它们的权重重新归一化，
+同时返回数据完整度（有效指标数 / 4）。没有人工录入指标时，使用基于公开采集信息的估算分数。
+"""
 from __future__ import annotations
 
 import logging
@@ -110,6 +116,8 @@ def compute_heat_index(
         )
     weighted_sum = sum(weight_map[metric] * value for metric, value in valid.items())
     heat = weighted_sum / total_weight
+    # 有效权重 = 该项原始权重 / 所有有效指标权重之和，保证缺失指标时权重相加仍为 1；
+    # contributions 是每项指标对最终热度的贡献分，便于解释排名来源。
     effective = {metric: _round_half_up(weight_map[metric] / total_weight, 4) for metric in valid}
     completeness = round(len(valid) / len(METRIC_ORDER), 4)
     contributions = {
@@ -138,6 +146,11 @@ def estimate_crawl_heat(
     has_official_schedule: bool = False,
     bupt_level: str | None = None,
 ) -> float:
+    """没有官方热度指标时，用已采集的公开信息估算 0~100 的热度参考分。
+
+    估算依据：采集到的相关公告数量、北邮级别、官网/主办单位及赛程是否有官方来源。
+    页面会标注“采集估算”，该分数只用于排序参考，不代表真实参赛人数或官方热度。
+    """
     count = max(0, int(announcement_count or 0))
     score = 53.0 + _HEAT_LEVEL_BOOST.get(bupt_level or "", 0.0) + min(30.0, count * 5.0)
     if has_official_schedule:
