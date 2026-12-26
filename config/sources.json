@@ -1,0 +1,297 @@
+[
+  {
+    "id": "jsjds",
+    "name": "中国大学生计算机设计大赛官网（大赛动态）",
+    "source_type": "official",
+    "base_url": "https://jsjds.blcu.edu.cn/",
+    "list_url": "https://jsjds.blcu.edu.cn/dsdt.htm",
+    "enabled": true,
+    "encoding": null,
+    "catalog_hint": "jsjds",
+    "max_items": 15,
+    "crawl_interval": 2.0,
+    "note": "大赛组委会官方网站“大赛动态”列表，仅采集公开的公告标题、链接与发布日期。",
+    "list": {
+      "item": "div.list li",
+      "title": {
+        "selector": "a",
+        "attr": null
+      },
+      "link": {
+        "selector": "a",
+        "attr": "href"
+      },
+      "date": {
+        "selector": "i",
+        "attr": null
+      },
+      "date_formats": [
+        "%Y-%m-%d"
+      ]
+    },
+    "filters": {
+      "include": [],
+      "exclude": [
+        "申诉",
+        "投诉",
+        "获奖公告",
+        "评审结果",
+        "名单"
+      ]
+    },
+    "detail": {
+      "enabled": false,
+      "max_items": 0,
+      "content_selector": "div.v_news_content"
+    }
+  },
+  {
+    "id": "tzb",
+    "name": "挑战杯官方网站（挑战杯动态）",
+    "source_type": "official",
+    "base_url": "https://www.tiaozhanbei.net/",
+    "list_url": "https://www.tiaozhanbei.net/tzb/event",
+    "enabled": true,
+    "encoding": null,
+    "catalog_hint": "tzb",
+    "max_items": 15,
+    "crawl_interval": 2.0,
+    "note": "挑战杯官方网站公开动态列表；robots.txt 不允许访问 /project/ 等路径，本系统不访问这些路径。",
+    "list": {
+      "item": "div.px-6.py-2",
+      "title": {
+        "selector": "a",
+        "attr": null
+      },
+      "link": {
+        "selector": "a",
+        "attr": "href"
+      },
+      "date": {
+        "selector": "div.text-secondary",
+        "attr": null
+      },
+      "date_formats": [
+        "%Y.%m.%d"
+      ]
+    },
+    "filters": {
+      "include": [],
+      "exclude": []
+    },
+    "detail": {
+      "enabled": false,
+      "max_items": 0
+    }
+  },
+  {
+    "id": "scu_xkjs",
+    "name": "四川大学教务处（学科竞赛）",
+    "source_type": "university",
+    "base_url": "https://jwc.scu.edu.cn/",
+    "list_url": "https://jwc.scu.edu.cn/jxgl/xkjs.htm",
+    "enabled": true,
+    "encoding": null,
+    "catalog_hint": null,
+    "max_items": 15,
+    "crawl_interval": 2.0,
+    "note": "高校教务处“学科竞赛”公开栏目，仅采集通知公告的标题、链接和发布日期；按规则过滤名单公示类信息。",
+    "list": {
+      "item": "li",
+      "title": {
+        "selector": "a",
+        "attr": null
+      },
+      "link": {
+        "selector": "a",
+        "attr": "href"
+      },
+      "date": {
+        "selector": "span",
+        "attr": null
+      },
+      "date_formats": [
+        "%Y-%m-%d"
+      ]
+    },
+    "filters": {
+      "include": [],
+      "exclude": [
+        "公示",
+        "名单",
+        "获奖",
+        "答辩"
+      ]
+    },
+    "detail": {
+      "enabled": true,
+      "max_items": 8,
+      "content_selector": "div.v_news_content"
+    }
+  },
+  {
+    "id": "whu_xkjs",
+    "name": "武汉大学本科生院（学科竞赛）",
+    "source_type": "university",
+    "base_url": "https://uc.whu.edu.cn/",
+    "list_url": "https://uc.whu.edu.cn/xkjs.htm",
+    "enabled": true,
+    "encoding": null,
+    "catalog_hint": null,
+    "max_items": 15,
+    "crawl_interval": 2.0,
+    "note": "高校本科生院“学科竞赛”公开栏目，仅采集通知公告的标题、链接和发布日期；按规则过滤名单公示类信息。",
+    "list": {
+      "item": "li",
+      "title": {
+        "selector": "a span",
+        "attr": null
+      },
+      "link": {
+        "selector": "a",
+        "attr": "href"
+      },
+      "date": {
+        "selector": "a i",
+        "attr": null
+      },
+      "date_formats": [
+        "%Y-%m-%d"
+      ]
+    },
+    "filters": {
+      "include": [],
+      "exclude": [
+        "名单",
+        "公示",
+        "获奖"
+      ]
+    },
+    "detail": {
+      "enabled": true,
+      "max_items": 8,
+      "content_selector": "div.v_news_content"
+    }
+  },
+  {
+    "id": "pses",
+    "name": "示范性软件学院联盟（通知公告）",
+    "source_type": "official",
+    "base_url": "https://www.pses.com.cn/",
+    "list_url": "https://www.pses.com.cn/home/announcements",
+    "enabled": true,
+    "encoding": "utf-8",
+    "catalog_hint": "software_innovation",
+    "max_items": 15,
+    "crawl_interval": 2.0,
+    "note": "全国大学生软件创新大赛主办方（示范性软件学院联盟）官网通知公告列表，仅采集标题、链接与发布日期。",
+    "list": {
+      "item": "div.ann_border",
+      "title": {
+        "selector": "a.more",
+        "attr": null
+      },
+      "link": {
+        "selector": "a.more",
+        "attr": "href"
+      },
+      "date": {
+        "selector": "div[style*='color']",
+        "attr": null
+      },
+      "date_formats": [
+        "%Y-%m-%d"
+      ]
+    },
+    "filters": {
+      "include": [
+        "软件创新大赛"
+      ],
+      "exclude": []
+    },
+    "detail": {
+      "enabled": false,
+      "max_items": 0
+    }
+  },
+  {
+    "id": "mcm",
+    "name": "全国大学生数学建模竞赛官网（最新文章）",
+    "source_type": "official",
+    "base_url": "https://www.mcm.edu.cn/",
+    "list_url": "https://www.mcm.edu.cn/",
+    "enabled": true,
+    "encoding": "utf-8",
+    "catalog_hint": "cumcm",
+    "max_items": 12,
+    "crawl_interval": 2.0,
+    "note": "全国大学生数学建模竞赛官网首页“最新文章”公开列表；仅采集标题与链接（页面未提供发布日期），含报名统计、获奖名单、通知等。",
+    "list": {
+      "item": "div.item",
+      "title": {
+        "selector": "a",
+        "attr": null
+      },
+      "link": {
+        "selector": "a",
+        "attr": "href"
+      }
+    },
+    "filters": {
+      "include": [],
+      "exclude": [
+        "通讯"
+      ]
+    },
+    "detail": {
+      "enabled": false,
+      "max_items": 0
+    }
+  },
+  {
+    "id": "tongji_sjjx",
+    "name": "同济大学本科生院（实践教学·竞赛动态）",
+    "source_type": "university",
+    "base_url": "https://jwc.tongji.edu.cn/",
+    "list_url": "https://jwc.tongji.edu.cn/_t1272/sjjx/list.htm",
+    "enabled": true,
+    "encoding": null,
+    "catalog_hint": null,
+    "max_items": 12,
+    "crawl_interval": 2.0,
+    "note": "高校本科生院公开“实践教学”栏目，按竞赛/大赛关键词过滤，仅采集公开新闻标题、链接与日期。",
+    "list": {
+      "item": "li",
+      "title": {
+        "selector": "a",
+        "attr": null
+      },
+      "link": {
+        "selector": "a",
+        "attr": "href"
+      },
+      "date": {
+        "selector": "span",
+        "attr": null
+      },
+      "date_formats": [
+        "%Y-%m-%d"
+      ]
+    },
+    "filters": {
+      "include": [
+        "竞赛",
+        "大赛"
+      ],
+      "exclude": [
+        "名单",
+        "公示",
+        "获奖"
+      ]
+    },
+    "detail": {
+      "enabled": false,
+      "max_items": 0
+    }
+  }
+]

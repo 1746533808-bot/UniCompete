@@ -1,0 +1,962 @@
+[
+  {
+    "id": "cumcm",
+    "name": "全国大学生数学建模竞赛",
+    "level": "A+",
+    "levels": [
+      "A+",
+      "S"
+    ],
+    "category": "数学建模"
+  },
+  {
+    "id": "jsjds",
+    "name": "中国大学生计算机设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "tzb",
+    "name": "“挑战杯”中国大学生创业计划大赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "nuedc",
+    "name": "全国大学生电子设计竞赛",
+    "level": "A+",
+    "levels": [
+      "A+",
+      "S"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "ciscn",
+    "name": "全国大学生信息安全竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与网络安全"
+  },
+  {
+    "id": "sanchuang",
+    "name": "全国大学生电子商务“创新、创意及创业”挑战赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "neccs",
+    "name": "全国大学生英语竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "外语"
+  },
+  {
+    "id": "robotcup",
+    "name": "中国机器人大赛暨RoboCup机器人世界杯中国赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "robotai",
+    "name": "中国机器人及人工智能大赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "embedded",
+    "name": "全国大学生嵌入式芯片与系统设计竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "energy",
+    "name": "全国大学生节能减排社会实践与科技竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "能源动力"
+  },
+  {
+    "id": "xuechuang",
+    "name": "“学创杯”全国大学生创业综合模拟大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "cmc",
+    "name": "全国大学生数学竞赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "数学基础"
+  },
+  {
+    "id": "fltrp",
+    "name": "“外研社·国才杯”全国大学生外语能力大赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "外语"
+  },
+  {
+    "id": "software_innovation",
+    "name": "中国大学生软件创新大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "smart_car",
+    "name": "全国大学生智能汽车竞赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "iot_design",
+    "name": "全国大学生物联网设计竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "service_outsourcing",
+    "name": "中国大学生服务外包创新创业大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "engineering_practice",
+    "name": "中国大学生工程实践与创新能力大赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "mechanical_innovation",
+    "name": "全国大学生机械创新设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "computer_contest",
+    "name": "中国高校计算机大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "traffic_science",
+    "name": "全国大学生交通科技大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "logistics_design",
+    "name": "全国大学生物流设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "经济管理"
+  },
+  {
+    "id": "market_research",
+    "name": "全国大学生市场调查与分析大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "经济管理"
+  },
+  {
+    "id": "physics_experiment",
+    "name": "全国大学生物理实验竞赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "物理"
+  },
+  {
+    "id": "optoelectronic_design",
+    "name": "全国大学生光电设计竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "robot_creative",
+    "name": "中国高校智能机器人创意大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "advertising_art",
+    "name": "全国大学生广告艺术大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "internet_plus",
+    "name": "中国国际“互联网+”大学生创新创业大赛",
+    "level": "A+",
+    "levels": [
+      "A+",
+      "S"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "icpc",
+    "name": "国际大学生程序设计竞赛（ICPC）",
+    "level": "A+",
+    "levels": [
+      "A+",
+      "S"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "robocon",
+    "name": "全国大学生机器人大赛（RoboCon）",
+    "level": "A+",
+    "levels": [
+      "A+",
+      "S"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "iitc_annual",
+    "name": "全国大学生创新创业训练计划年会展示",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "ic_inno",
+    "name": "全国大学生集成电路创新创业大赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "innovation_method",
+    "name": "全国大学生创新方法应用大赛",
+    "level": "A+",
+    "levels": [
+      "A+"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "siemens",
+    "name": "“西门子杯”中国智能制造挑战赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "sino_us_maker",
+    "name": "中美青年创客大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "datang",
+    "name": "“大唐杯”全国大学生新一代信息通信技术大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "huawei_ict",
+    "name": "华为ICT大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "ccsp",
+    "name": "大学生计算机系统与程序设计竞赛（CCSP）",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "mcm_icm",
+    "name": "美国大学生数学建模竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "数学建模"
+  },
+  {
+    "id": "fpga",
+    "name": "全国大学生FPGA创新设计竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "cloud",
+    "name": "全国高校云计算应用创新大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "huawei_smart",
+    "name": "“华为杯”中国大学生智能设计竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "ccpc",
+    "name": "中国大学生程序设计竞赛（CCPC）",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "3s_iot",
+    "name": "3S杯全国大学生物联网技术与应用“三创”大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "3d_digital",
+    "name": "全国三维数字化创新设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "robocom",
+    "name": "RoboCom机器人开发者大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "world_robot",
+    "name": "世界机器人大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "engineer_robot",
+    "name": "中国工程机器人大赛暨国际公开赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "service_robot",
+    "name": "中国服务机器人大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "lanqiao",
+    "name": "蓝桥杯全国软件和信息技术专业人才大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "cheng_tu",
+    "name": "全国大学生先进成图技术与产品信息建模创新大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "bj_electronics",
+    "name": "北京市大学生电子设计竞赛",
+    "level": "B+",
+    "levels": [
+      "B+"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "bj_sresearch",
+    "name": "北京市大学生科学研究与创业行动计划成果展",
+    "level": "B+",
+    "levels": [
+      "B+"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "bj_computer_app",
+    "name": "北京市大学生计算机应用大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "bj_traffic",
+    "name": "北京市大学生交通科技竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "bj_robot",
+    "name": "北京市大学生机器人大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "机器人"
+  },
+  {
+    "id": "bj_ic",
+    "name": "北京市大学生集成电路设计竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "bj_design_expr",
+    "name": "北京市大学生工程设计表达大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "bj_energy",
+    "name": "北京市大学生节能节水低碳减排社会实践与科技竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "能源动力"
+  },
+  {
+    "id": "regional_physics",
+    "name": "全国部分地区大学生物理竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "物理"
+  },
+  {
+    "id": "bj_math_model",
+    "name": "北京市大学生数学建模与计算机应用竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "数学建模"
+  },
+  {
+    "id": "me_engineering",
+    "name": "中国大学生机械工程创新创意大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "software_cup",
+    "name": "“中国软件杯”大学生软件设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与程序设计"
+  },
+  {
+    "id": "ncds",
+    "name": "全国高校数字艺术设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "century21",
+    "name": "“21世纪杯”全国大学生英语演讲比赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "外语"
+  },
+  {
+    "id": "defcon_ctf",
+    "name": "DEFCON CTF",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与网络安全"
+  },
+  {
+    "id": "xctf",
+    "name": "XCTF联赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与网络安全"
+  },
+  {
+    "id": "qiangwang",
+    "name": "“强网杯”全国网络安全挑战赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与网络安全"
+  },
+  {
+    "id": "wangding",
+    "name": "“网鼎杯”网络安全攻防大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与网络安全"
+  },
+  {
+    "id": "crypto",
+    "name": "全国密码技术竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与网络安全"
+  },
+  {
+    "id": "xnuca",
+    "name": "全国高校网安联赛（X-NUCA）",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "计算机与网络安全"
+  },
+  {
+    "id": "express_plus",
+    "name": "全国“互联网+”快递业创新创业大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "pr_planning",
+    "name": "中国大学生公共关系策划创业大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "经济管理"
+  },
+  {
+    "id": "biz_sim",
+    "name": "全国高等院校企业竞争模拟大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "经济管理"
+  },
+  {
+    "id": "public_admin",
+    "name": "中国大学生公共管理案例大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "经济管理"
+  },
+  {
+    "id": "policy_case",
+    "name": "中国公共政策案例分析大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "经济管理"
+  },
+  {
+    "id": "cupt",
+    "name": "中国大学生物理学术竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "物理"
+  },
+  {
+    "id": "virtual_instrument",
+    "name": "全国虚拟仪器设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "interpreting",
+    "name": "全国口译大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "外语"
+  },
+  {
+    "id": "uxpa",
+    "name": "UXPA中国用户体验设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "original_anime",
+    "name": "中国大学生原创动漫大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "animation_festival",
+    "name": "中国（北京）国际大学生动画节",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "zhoupeiyuan",
+    "name": "全国周培源大学生力学竞赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "力学"
+  },
+  {
+    "id": "hao_chuangyi",
+    "name": "中国好创意暨全国数字艺术设计大赛",
+    "level": "A",
+    "levels": [
+      "A"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "bj_humanities",
+    "name": "北京市大学生人文知识竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "人文社科"
+  },
+  {
+    "id": "bj_physics_exp",
+    "name": "北京市大学生物理实验竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "物理"
+  },
+  {
+    "id": "bj_moot",
+    "name": "北京市大学生模拟法庭竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "法学"
+  },
+  {
+    "id": "bj_anime",
+    "name": "北京市大学生动漫设计竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "bj_english_speech",
+    "name": "北京市大学生英语演讲比赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "外语"
+  },
+  {
+    "id": "bj_erp",
+    "name": "北京市大学生ERP管理会计应用决策大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "经济管理"
+  },
+  {
+    "id": "bj_structure",
+    "name": "北京市大学生建筑结构设计竞赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "bj_calligraphy",
+    "name": "北京市大学生书法大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "bj_industrial_design",
+    "name": "北京市大学生工业设计大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "bj_ad_competition",
+    "name": "北京市大学生广告设计大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "bj_logistics",
+    "name": "北京市大学生物流设计大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "经济管理"
+  },
+  {
+    "id": "bj_character",
+    "name": "北京市大学生人物造型设计大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "bj_digital_media",
+    "name": "北京市大学生数字媒体设计大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "bj_cultural_creative",
+    "name": "北京市文化创意设计大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "艺术设计"
+  },
+  {
+    "id": "tzb_academic",
+    "name": "“挑战杯”全国大学生课外学术科技作品竞赛",
+    "level": "A+",
+    "levels": [
+      "A+",
+      "S"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "internet_plus_bj",
+    "name": "中国国际“互联网+”大学生创新创业大赛北京赛区",
+    "level": "B+",
+    "levels": [
+      "B+"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "nuedc_bj",
+    "name": "全国大学生电子设计竞赛北京赛区",
+    "level": "B+",
+    "levels": [
+      "B+"
+    ],
+    "category": "电子信息"
+  },
+  {
+    "id": "tzb_capital_academic",
+    "name": "“挑战杯”首都大学生课外学术科技作品竞赛",
+    "level": "B+",
+    "levels": [
+      "B+"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "tzb_capital_plan",
+    "name": "“挑战杯”首都大学生创业计划大赛",
+    "level": "B+",
+    "levels": [
+      "B+"
+    ],
+    "category": "创新创业"
+  },
+  {
+    "id": "bj_mechanical_innovation",
+    "name": "北京市大学生机械创新设计大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "机械与材料"
+  },
+  {
+    "id": "bj_engineering_practice",
+    "name": "北京市大学生工程实践与创新能力大赛",
+    "level": "B",
+    "levels": [
+      "B"
+    ],
+    "category": "机械与材料"
+  }
+]
