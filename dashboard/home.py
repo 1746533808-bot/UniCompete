@@ -365,7 +365,7 @@ def render(db) -> None:
         <div class="uc-hero">
           <div class="uc-hero-kicker">北京邮电大学 · 学科竞赛信息平台</div>
           <div class="uc-hero-title">发现适合你的竞赛</div>
-          <div class="uc-hero-sub">按竞赛等级分区展示北邮推免加分目录，查看报名与比赛时间、热门度、权威度、获奖率与官方来源。</div>
+          <div class="uc-hero-sub">按竞赛等级分区展示北邮推免加分目录，查看报名与比赛时间、热门度、权威度与官方来源。</div>
         </div>
         """,
         unsafe_allow_html=True,
